@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/menu/menu_items.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="content">
+    <div id="top_bar">
+        <div class="search-bar">
+            <input type="text" id="search_input" placeholder="Search for menu items...">
+        </div>
+        <div id="filter_select">
+            <div>Filter By: </div>
+            <select id="filter_category">
+                <option value="">All Categories</option>
+                {% for category in categories %}
+                <option value="{{ category.id }}">{{ category.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div id="add_item">
+            <button type="button" class="button btn" id="btn_add_item" data-bs-toggle="modal"
+                data-bs-target="#btn_add_item_modal">
+                Add New Item / Category
+            </button>
+        </div>
+    </div>
+    <div id="message" class="hidden"></div>
+    {% for category in menu_dict %}
+        {% if category.items %}
+        <div class="category-section">
+            <div class="category-name" data-id="{{ category.id }}">
+                <div class="category-header">
+                    <span>{{ category.name }}</span>
+                    <div class="collapse-icon">
+                        <i class="fas fa-chevron-right" style="display: none;"></i>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="category-content" style="display: block;">
+                {% if category.subtitle %}
+                <div class="subtitle-section">
+                    <table class="subtitle-table">
+                        <tr>
+                            <td class="subtitle-text" width="80%">
+                                <span class="subtitle-title">{{ category.subtitle }}</span>
+                            <td class="subtitle-actions" width="20%">
+                                <button type="button" class="btn btn-primary btn-edit" class="btn-edit-subtitle"
+                                    data-id="{{ category.id }}" data-bs-toggle="modal"
+                                    data-bs-target="#btn_edit_subtitle_modal">Edit</button>
+                                <button type="button" class="btn btn-danger btn-delete">Delete</button>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                {% endif %}
+                <table class="table table-responsive menu-item-table" data-id="{{ category.id }}">
+                    <thead>
+                        <tr>
+                            <th width="20%">Name</th>
+                            <th width="40%">Description</th>
+                            <th width="10%">Price</th>
+                            <th width="10%">Available</th>
+                            <th width="20%">Actions</th>
+                        </tr>
+                    </thead>
+                    {% for item in category.items %}
+                    <tr data-id="{{ item.id }}">
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.description }}</td>
+                        <td>$ {{ item.price }}</td>
+                        {% if item.is_available %}
+                        <td class="item-available"><span class="badge bg-success">Available</span></td>
+                        {% else %}
+                        <td><span class="badge bg-danger">Not Available</span></td>
+                        {% endif %}
+                        <td>
+                            <button type="button" class="btn btn-primary btn-edit" id="btn_add_item" data-bs-toggle="modal" data-bs-target="#btn_edit_item_modal">Edit</button>
+                            <button type="button" class="btn btn-danger btn-delete">Delete</button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+        {% else %}
+        <div class="category-section">
+            <div class="category-name" data-id="{{ category.id }}">
+                <div class="category-header">
+                    <span class="category-title">{{ category.name }}</span>
+                    <div class="collapse-icon">
+                        <i class="fas fa-chevron-right" style="display: none;"></i>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                {% if category.subtitle %}
+                <div class="category-subtitle">{{ category.subtitle }}</div>
+                {% endif %}
+            </div>
+            <div class="category-content" style="display: none;">
+                <p>No items available in this category.</p>
+            </div>
+        </div>
+        {% endif %}
+    {% endfor %}
+</div>
+
+<div class="modal fade" id="btn_add_item_modal" tabindex="-1" aria-labelledby="btn_add_item_modal_label"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="btn_add_item_modal_label">Add New Item</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Toggle Switch -->
+                <div class="form-toggle-header">
+                    <div class="form-toggle">
+                        <button id="toggle_add_item_form" class="active">Add Menu Item</button>
+                        <button id="toggle_add_category_form">Add Category</button>
+                    </div>
+                </div>
+
+                <div id="menu_item_form_message" class="hidden"></div>
+
+                <!-- Add Menu Item Form -->
+                <form class="item-form" id="add_item_form" style="display: block;" method="POST" action="/menu/">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="item_name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="item_name" name="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="item_description" class="form-label">Description</label>
+                        <textarea class="form-control" id="item_description" name="description" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="item_price" class="form-label">Price</label>
+                        <input type="number" class="form-control" id="item_price" name="price" step="0.01" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="item_category" class="form-label">Category</label>
+                        <select class="form-select" id="item_category" name="category" required>
+                            <option value="" disabled selected>Select a category</option>
+                            {% for category in categories %}
+                            <option value="{{ category.id }}">{{ category.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Item</button>
+                </form>
+
+                <!-- Add Category Form -->
+                <form class="item-form" id="add_category_form" style="display: none;" method="POST"
+                    action="/menu/categories/">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="category_name" class="form-label">Category Name</label>
+                        <input type="text" class="form-control" id="category_name" name="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="category_subtitle" class="form-label">Subtitle (Optional)</label>
+                        <input type="text" class="form-control" id="category_subtitle" name="subtitle">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Category</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="btn_edit_item_modal" tabindex="-1" aria-labelledby="btn_edit_item_modal_label"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="btn_edit_item_modal_label">Edit New Item</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="menu_item_form_message" class="hidden"></div>
+
+                <!-- Add Menu Item Form -->
+                <form class="edit-item-form" id="edit_item_form" style="display: block;" method="PUT">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="item_name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="item_name" name="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="item_description" class="form-label">Description</label>
+                        <textarea class="form-control" id="item_description" name="description" rows="3"
+                            required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="item_price" class="form-label">Price</label>
+                        <input type="number" class="form-control" id="item_price" name="price" step="0.01" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="item_category" class="form-label">Category</label>
+                        <select class="form-select" id="item_category" name="category" required>
+                            <option value="" disabled selected>Select a category</option>
+                            {% for category in categories %}
+                            <option value="{{ category.id }}">{{ category.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3" id="edit_item_available_container">
+                        <input type="checkbox" id="item_available" name="item_available">
+                        <label for="item_available">Show in menu</label>
+                    </div>
+                    <input type="hidden" id="item_id" name="id">
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" id="edit_save_btn" class="btn btn-primary btn-edit-save" form="edit_item_form">
+                    Save changes
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="btn_edit_subtitle_modal" tabindex="-1" aria-labelledby="btn_edit_subtitle_modal_label"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="btn_edit_subtitle_modal_label">Edit Subtitle</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="menu_item_form_message" class="hidden"></div>
+                <form class="item-form" id="edit_category_subtitle_form">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="subtitle" class="form-label">Category Subtitle</label>
+                        <input type="text" class="form-control" id="subtitle" name="subtitle" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script defer src="{% static 'js/menu/index.js' %}"></script>
+{% endblock %}

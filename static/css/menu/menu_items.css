@@ -1,0 +1,463 @@
+.content h2 {
+    margin-bottom: 30px;
+    padding-left: 10px;
+}
+
+#top_bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #000000;
+    padding: 0 0 20px 0;
+    margin-bottom: 20px;
+}
+
+#top_bar div {
+    display: flex;
+    align-items: center;
+}
+
+#top_bar div:first-child,
+#top_bar div:last-child {
+    flex: 1;
+}
+
+#top_bar div:first-child {
+    justify-content: flex-start;
+}
+
+#top_bar div:last-child {
+    justify-content: flex-end;
+}
+
+#top_bar div:nth-child(2) {
+    justify-content: center;
+}
+
+#filter_select>* {
+    margin: 0 5px;
+}
+
+#filter_select {
+    display: flex;
+    align-items: center;
+}
+
+#filter_select select {
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    transition: border-color 0.3s;
+}
+
+#filter_select select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+#filter_select select::placeholder,
+#filter_select select:focus::placeholder {
+    color: #aaa;
+}
+
+#top_bar #btn_add_item {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 5px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#search_input {
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 200px;
+    transition: border-color 0.3s;
+}
+
+#search_input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+#search_input::placeholder,
+#search_input:focus::placeholder {
+    color: #aaa;
+}
+
+.collapse-icon {
+    margin-left: 5px;
+    cursor: pointer;
+    font-size: 15px;
+    color: white;
+    transition: transform 0.3s;
+}
+
+/* Style for the category section */
+.category-section {
+    margin: 10px 0;
+    border-radius: 8px;
+    background-color: #f8f9fa;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Style for the category name */
+.category-name {
+    padding: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--primary-color);
+    color: white;
+    border-bottom: 1px solid #ddd;
+    transition: background-color 0.3s;
+
+}
+
+/* Hover effect for category name */
+.category-name:hover {
+    background-color: var(--primary-color-hover);
+}
+
+/* Ensure the category name and collapse icon are on the same line */
+.category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Style for the category title */
+.category-title {
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+/* Style for the subtitle, ensuring it appears on the next line */
+.category-subtitle {
+    font-size: 0.9em;
+    color: #6c757d; /* Muted text color */
+    margin-top: 4px;
+}
+
+/* Style for the category content (table container) */
+.category-content {
+    padding: 10px;
+    display: none;
+    /* Initially hidden */
+}
+
+/* Show the content when expanded */
+.category-section.expanded .category-content {
+    display: block;
+    /* background-color: #f8f9fa; */
+    /* border-radius: 0 0 8px 8px; */
+}
+
+.subtitle-section {
+    margin-bottom: 10px;
+}
+
+.menu-item-table {
+    margin-bottom: 20px;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: grey;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+tr:hover {
+    background-color: #f8f9fa;
+}
+
+.btn-edit {
+    background-color: #f8f9fa;
+    border: 1px solid #f8f9fa;
+    color: #007bff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-edit:hover {
+    background-color: #007bff;
+    color: #f8f9fa;
+}
+
+.btn-delete {
+    background-color: #f8f9fa;
+    border: 1px solid #f8f9fa;
+    color: #dc3545;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-delete:hover {
+    background-color: #dc3545;
+    color: #f8f9fa;
+}
+
+.item-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 20px 0;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f8f9fa;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s;
+}
+
+.item-form input,
+.item-form select {
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+    transition: border-color 0.3s;
+}
+
+.item-form input:focus,
+.item-form select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+.item-form input::placeholder,
+.item-form select::placeholder,
+.item-form input:focus::placeholder,
+.item-form select:focus::placeholder {
+    color: #aaa;
+}
+
+.item-form button {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 5px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.item-form button:hover {
+    background-color: #0056b3;
+}
+
+.item-form .error-message {
+    color: red;
+    font-size: 12px;
+}
+
+.item-form .success-message {
+    color: green;
+    font-size: 12px;
+}
+
+.form-toggle-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-toggle {
+    display: inline-flex;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    overflow: hidden;
+    background-color: #f8f9fa;
+    width: 100%;
+    max-width: 400px;
+    height: 40px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    justify-content: center;
+    align-items: center;
+}
+
+/* Segmented Control Button */
+.form-toggle button {
+    flex: 1;
+    padding: 10px 20px;
+    border: none;
+    background-color: transparent;
+    color: #6c757d;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.1s ease, color 0.3s ease;
+}
+
+/* Active Button */
+.form-toggle button.active {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+}
+
+/* Hover Effect */
+.form-toggle button:hover {
+    background-color: #e9ecef;
+}
+
+#menu_item_form_message {
+    margin-top: 10px;
+    border-radius: 5px;
+    color: #fff;
+}
+
+.no-items-message {
+    color: #ff0000;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+#edit_item_available_container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-top: 10px;
+}
+
+#edit_item_available_container label {
+    margin-right: 10px;
+    /* font-weight: bold; */
+}
+
+@supports (-webkit-appearance: none) or (-moz-appearance: none) {
+    #edit_item_available_container input[type=checkbox] {
+        --active: #275EFE;
+        --active-inner: #fff;
+        --focus: 2px rgba(39, 94, 254, .3);
+        --border: #BBC1E1;
+        --border-hover: #275EFE;
+        --background: #fff;
+        --disabled: #F6F8FF;
+        --disabled-inner: #E1E6F9;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        height: 21px;
+        outline: none;
+        display: inline-block;
+        vertical-align: top;
+        position: relative;
+        margin: 0;
+        cursor: pointer;
+        border: 1px solid var(--bc, var(--border));
+        background: var(--b, var(--background));
+        transition: background 0.3s, border-color 0.3s, box-shadow 0.2s;
+    }
+
+    #edit_item_available_container input[type=checkbox]:after {
+        content: "";
+        display: block;
+        left: 0;
+        top: 0;
+        position: absolute;
+        transition: transform var(--d-t, 0.3s) var(--d-t-e, ease), opacity var(--d-o, 0.2s);
+    }
+
+    #edit_item_available_container input[type=checkbox]:checked {
+        --b: var(--active);
+        --bc: var(--active);
+        --d-o: .3s;
+        --d-t: .6s;
+        --d-t-e: cubic-bezier(.2, .85, .32, 1.2);
+    }
+
+    #edit_item_available_container input[type=checkbox]:disabled {
+        --b: var(--disabled);
+        cursor: not-allowed;
+        opacity: 0.9;
+    }
+
+    #edit_item_available_container input[type=checkbox]:disabled:checked {
+        --b: var(--disabled-inner);
+        --bc: var(--border);
+    }
+
+    #edit_item_available_container input[type=checkbox]:disabled+label {
+        cursor: not-allowed;
+    }
+
+    #edit_item_available_container input[type=checkbox]:hover:not(:checked):not(:disabled) {
+        --bc: var(--border-hover);
+    }
+
+    #edit_item_available_container input[type=checkbox]:focus {
+        box-shadow: 0 0 0 var(--focus);
+    }
+
+    #edit_item_available_container input[type=checkbox]:not(.switch) {
+        width: 21px;
+    }
+
+    #edit_item_available_container input[type=checkbox]:not(.switch):after {
+        opacity: var(--o, 0);
+    }
+
+    #edit_item_available_container input[type=checkbox]:not(.switch):checked {
+        --o: 1;
+    }
+
+    #edit_item_available_container input[type=checkbox]+label {
+        display: inline-block;
+        vertical-align: middle;
+        cursor: pointer;
+        margin-left: 4px;
+    }
+
+    #edit_item_available_container input[type=checkbox]:not(.switch) {
+        border-radius: 7px;
+    }
+
+    #edit_item_available_container input[type=checkbox]:not(.switch):after {
+        width: 5px;
+        height: 9px;
+        border: 2px solid var(--active-inner);
+        border-top: 0;
+        border-left: 0;
+        left: 7px;
+        top: 4px;
+        transform: rotate(var(--r, 20deg));
+    }
+
+    #edit_item_available_container input[type=checkbox]:not(.switch):checked {
+        --r: 43deg;
+    }
+}
+
+#edit_item_available_container * {
+    box-sizing: inherit;
+}
+
+#edit_item_available_container *:before,
+#edit_item_available_container *:after {
+    box-sizing: inherit;
+}

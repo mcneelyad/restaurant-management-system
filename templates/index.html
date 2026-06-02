@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KitchenSync - Restaurant Management Simplified</title>
+    <link rel="stylesheet" href="{% static 'css/index.css' %}">
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container">
+            <h1 class="logo">KitchenSync</h1>
+            <nav>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#benefits">Benefits</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="#get-started" class="btn-primary">Get Started</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <!-- Text Content -->
+            <div class="hero-text">
+                <h1>Take Control of Your Restaurant Operations</h1>
+                <p>Efficiently manage bookings, menus, and staff with KitchenSync. Simplify operations and deliver exceptional customer experiences.</p>
+                <a href="#get-started" class="btn-primary">Start Your Free Trial</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2>Features</h2>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <h3>Reservation Management</h3>
+                    <p>Keep track of bookings, table availability, and guest preferences in real time.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Order Tracking</h3>
+                    <p>Manage customer orders seamlessly and ensure timely service.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Menu Management</h3>
+                    <p>Update your menu instantly with prices, descriptions, and seasonal items.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Staff Scheduling</h3>
+                    <p>Organize shifts, manage attendance, and improve staff productivity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="benefits">
+        <div class="container">
+            <h2>Why Choose KitchenSync?</h2>
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <h3>Save Time</h3>
+                    <p>Automate repetitive tasks and focus on growing your business.</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>Boost Efficiency</h3>
+                    <p>Streamline operations to serve customers faster and better.</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>Improve Customer Experience</h3>
+                    <p>Deliver exceptional service and keep customers coming back.</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>Easy to Use</h3>
+                    <p>Get started quickly with an intuitive interface designed for simplicity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    {% comment %} <section id="pricing" class="pricing">
+        <div class="container">
+            <h2>Pricing</h2>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>Basic</h3>
+                    <p class="price">$29/month</p>
+                    <ul>
+                        <li>Reservation Management</li>
+                        <li>Order Tracking</li>
+                        <li>Email Support</li>
+                    </ul>
+                    <a href="#" class="btn-secondary">Choose Plan</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Pro</h3>
+                    <p class="price">$59/month</p>
+                    <ul>
+                        <li>Everything in Basic</li>
+                        <li>Menu Management</li>
+                        <li>Staff Scheduling</li>
+                        <li>Priority Support</li>
+                    </ul>
+                    <a href="#" class="btn-secondary">Choose Plan</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <p class="price">Custom</p>
+                    <ul>
+                        <li>All Pro Features</li>
+                        <li>Custom Integrations</li>
+                        <li>Dedicated Support</li>
+                    </ul>
+                    <a href="#" class="btn-secondary">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section> {% endcomment %}
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <p>&copy; 2025 KitchenSync. All rights reserved.</p>
+            <nav>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>
